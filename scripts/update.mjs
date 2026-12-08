@@ -3,12 +3,16 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
-const hold = (page, team = "") =>
-  `https://bowlingportalen.dk/DBwF/HoldTurnering/UdskrivStilling/?page=${page}&season=22026&region=2001&agegroup=2004&group=15516&team=${team}&match=&club=2724&player=`;
+const hold = (page, team = "", age = "2004", group = "15516") =>
+  `https://bowlingportalen.dk/DBwF/HoldTurnering/UdskrivStilling/?page=${page}&season=22026&region=2001&agegroup=${age}&group=${group}&team=${team}&match=&club=2724&player=`;
 export const URLS = {
-  stilling: hold(2),
-  kampe: hold(3, "104000"), // BBKL 1
-  kampe2: hold(3, "104001"), // BBKL 2
+  stilling: hold(2), // 6-mands, DT 3. division pulje A
+  kampe: hold(3, "104000"), // BBKL 1 (6-mands)
+  kampe2: hold(3, "104001"), // BBKL 2 (6-mands)
+  stilling4: hold(2, "", "2004", "15522"), // 4-mands
+  kampe4: hold(3, "104039", "2004", "15522"),
+  stillingU: hold(2, "", "2007", "15533"), // ungdom
+  kampeU: hold(3, "104115", "2007", "15533"),
   snit: "https://bowlingportalen.dk/DBwF/Ranglister/Udskriv/?params=,140,22026,06/01/2027,,,2724,,,,,,0,,,0,,,,,",
 };
 
@@ -72,7 +76,11 @@ async function main() {
   const old = existsSync("data.json") ? JSON.parse(readFileSync("data.json", "utf8")) : {};
   const next = { ...old };
   let ok = 0;
-  const jobs = [["stilling", URLS.stilling, parseStilling, 4], ["kampe", URLS.kampe, parseKampe, 6], ["kampe2", URLS.kampe2, parseKampe, 6]];
+  const jobs = [
+    ["stilling", URLS.stilling, parseStilling, 4], ["kampe", URLS.kampe, parseKampe, 6], ["kampe2", URLS.kampe2, parseKampe, 6],
+    ["stilling4", URLS.stilling4, parseStilling, 4], ["kampe4", URLS.kampe4, parseKampe, 6],
+    ["stillingU", URLS.stillingU, parseStilling, 4], ["kampeU", URLS.kampeU, parseKampe, 6],
+  ];
   for (const [key, url, fn, min] of jobs) {
     try {
       const v = fn(await get(url));

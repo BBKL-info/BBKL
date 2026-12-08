@@ -1,21 +1,25 @@
 # BBKL – webapp med automatisk opdatering
 
-Appen henter selv stilling, kampprogram for BBKL 1 og BBKL 2 og snitliste fra Bowlingportalen to gange i døgnet (omkring kl. 6 og kl. 21 dansk tid). Træningstid og nyheder rettes stadig i appen under Opdater.
+Appen kan ikke ændres inde i selve appen. Alle tal kommer fra filen `data.json` i dette GitHub-repository.
 
-## Opsætning (gratis, kun GitHub)
-1. Opret en konto på github.com og et nyt **Public** repository, fx `bbkl`.
-2. Vælg Add file > Upload files. Træk disse filer og mapper ind og tryk Commit: `index.html`, `data.json`, `manifest.webmanifest`, `sw.js`, `README.md`, mapperne `icons` og `scripts`.
-3. Vælg Add file > Create new file. Skriv `.github/workflows/update.yml` i navnefeltet (skråstregerne laver mapperne), åbn filen `update.yml` fra zip-filen, kopiér hele indholdet over og tryk Commit.
-4. Gå til Settings > Pages. Vælg Deploy from a branch, branch `main`, mappen `/ (root)`, og tryk Save. Efter få minutter ligger appen på `https://DITBRUGERNAVN.github.io/bbkl/`.
-5. Gå til Settings > Actions > General > Workflow permissions og vælg Read and write permissions, hvis du får en fejl om rettigheder.
-6. Gå til fanen Actions, vælg Opdater data og tryk Run workflow for at teste. Et grønt flueben betyder, at det virker. `data.json` ændrer sig kun, når der er nye tal.
+- **Stilling og kampe** for BBKL 1 og BBKL 2 (6-mands), 4-mands og ungdom hentes automatisk fra Bowlingportalen omkring kl. 6 og kl. 21 dansk tid af arbejdsgangen `.github/workflows/update.yml`.
+- **Snitlisten** (alle klubbens spillere) hentes på samme måde og vises på BBKL 1 og BBKL 2.
+- **Træningstid og nyheder** rettes direkte i `data.json` på GitHub (se nedenfor).
 
-## Installér på iPhone
-Åbn adressen i Safari, tryk på del-ikonet og vælg Føj til hjemmeskærm.
+## Sådan retter du træningstid og nyheder
+1. Åbn repositoryet på github.com og klik på filen `data.json`.
+2. Klik på blyanten (Edit this file) øverst til højre.
+3. Find linjen `"traening": "Onsdag 19:00–21:00",` og ret teksten inde i anførselstegnene.
+4. Find linjen `"nyheder": [ ... ]`. Hver nyhed er en tekst i anførselstegn, adskilt med komma. Eksempel: `"nyheder": ["Generalforsamling 15. januar kl. 19:00", "Nye medlemmer er velkomne"]`. Skriv `"nyheder": []`, hvis der ingen nyheder er.
+5. Klik **Commit changes** og derefter **Commit changes** igen. Efter få minutter er det ændret i appen hos alle.
+
+Pas på, at anførselstegn og kommaer er på plads, ellers kan filen ikke læses. Er du i tvivl, kan du tjekke teksten på jsonlint.com, før du gemmer. Programmet, der henter tal fra Bowlingportalen, rører ikke ved træningstid og nyheder.
+
+## Test af automatisk opdatering
+Gå til fanen Actions, vælg Opdater data og tryk Run workflow. Et grønt flueben betyder, at det virker.
 
 ## Gode ting at vide
 - Er snitlisten tom (fx i starten af en ny periode), beholder appen den forrige periodes liste. Perioden står under listen.
 - Ændrer Bowlingportalen sin opbygning, eller blokerer den henvisningerne, bliver tallene stående, og Actions viser en fejl. Appen går ikke i stykker.
 - Når sæsonen slutter, skal linkene i `scripts/update.mjs` (sæson og puljenummer) rettes til den nye sæson.
 - GitHub kan slå planlagte kørsler fra efter 60 dage uden aktivitet. Tryk Run workflow for at starte dem igen.
-- Vil du blive på Cloudflare, kan du i stedet oprette et Pages-projekt, der forbindes med dette repository. Så udgives hver ændring automatisk.
