@@ -75,6 +75,9 @@ async function get(url) {
 async function main() {
   const old = existsSync("data.json") ? JSON.parse(readFileSync("data.json", "utf8")) : {};
   const next = { ...old };
+  next.traeningstider ??= [["Ungdom", "Onsdag 18:00–18:55"], ["Senior", "Onsdag 19:00–21:00"]];
+  next.hjemmeside ??= "https://bbkl.dk/";
+  next.nyheder ??= [];
   let ok = 0;
   const jobs = [
     ["stilling", URLS.stilling, parseStilling, 4], ["kampe", URLS.kampe, parseKampe, 6], ["kampe2", URLS.kampe2, parseKampe, 6],
