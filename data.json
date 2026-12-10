@@ -1,5 +1,5 @@
 {
- "snitMeta": "Periode 01-06-2026 til 30-11-2026, opdateret 01-12-2026",
+ "snitMeta": "Periode 01-12-2026 til 31-05-2027, opdateret 10-12-2026",
  "stilling": [
   [
    "BBKL 1",
@@ -147,147 +147,111 @@
  "snit": [
   [
    "Nicki Andersen",
-   191,
-   4584,
-   24
-  ],
-  [
-   "Lasse Relster",
-   175,
-   5782,
-   33
-  ],
-  [
-   "Bjarne Bertelsen",
-   175,
-   4211,
-   24
-  ],
-  [
-   "Steffen Bendiksen",
-   172,
-   5861,
-   34
-  ],
-  [
-   "Carsten Sidelmann",
-   171,
-   6161,
-   36
-  ],
-  [
-   "Kia Pedersen",
-   171,
-   4113,
-   24
-  ],
-  [
-   "Jacob G. Jensen",
-   167,
-   4029,
-   24
-  ],
-  [
-   "Peter Højen Andersen",
-   164,
-   5933,
-   36
-  ],
-  [
-   "Thomas Eriksen",
-   161,
-   5506,
-   34
-  ],
-  [
-   "Flemming Bendiksen",
-   160,
-   3840,
-   24
-  ],
-  [
-   "Verner krabsen",
-   150,
-   4200,
-   28
-  ],
-  [
-   "Dan Poulsen",
-   145,
-   2623,
-   18
-  ],
-  [
-   "Brian Kjær Nielsen",
-   144,
-   1152,
-   8
+   198,
+   1193,
+   6
   ],
   [
    "Jens Jensen",
-   140,
-   3378,
-   24
+   176,
+   1061,
+   6
   ],
   [
-   "Jesper beck rasch",
-   138,
-   3593,
-   26
+   "Kia Pedersen",
+   175,
+   1052,
+   6
   ],
   [
-   "Jan Ørum-Pedersen",
-   135,
-   946,
-   7
+   "Carsten Sidelmann",
+   173,
+   1040,
+   6
+  ],
+  [
+   "Peter Højen Andersen",
+   172,
+   1037,
+   6
+  ],
+  [
+   "Lasse Relster",
+   166,
+   997,
+   6
+  ],
+  [
+   "Flemming Bendiksen",
+   159,
+   956,
+   6
+  ],
+  [
+   "Verner krabsen",
+   157,
+   947,
+   6
+  ],
+  [
+   "Jacob G. Jensen",
+   154,
+   925,
+   6
   ],
   [
    "Birgit Andersen",
-   130,
-   1302,
-   10
-  ],
-  [
-   "Peter Andersen",
-   129,
-   3614,
-   28
+   153,
+   923,
+   6
   ],
   [
    "Henrik truelsen",
-   125,
-   3145,
-   25
-  ],
-  [
-   "Sebastian Bisgaard",
-   114,
-   1836,
-   16
-  ],
-  [
-   "Caroline Birkedal",
-   112,
-   1012,
-   9
-  ],
-  [
-   "Søren Andersen",
-   112,
-   896,
+   142,
+   1141,
    8
   ],
   [
+   "Jesper beck rasch",
+   137,
+   1103,
+   8
+  ],
+  [
+   "Peter Andersen",
+   116,
+   696,
+   6
+  ],
+  [
+   "Jan Ørum-Pedersen",
+   111,
+   335,
+   3
+  ],
+  [
+   "Caroline Birkedal",
+   107,
+   321,
+   3
+  ],
+  [
+   "Sebastian Bisgaard",
+   92,
+   278,
+   3
+  ],
+  [
    "Phillip Beck Rasch",
-   87,
-   785,
-   9
+   86,
+   345,
+   4
   ],
   [
    "Marcus Madsen",
-   55,
-   110,
-   2
+   42,
+   127,
+   3
   ]
  ],
  "kampe2": [
@@ -380,7 +344,7 @@
  "nyheder": [
   "Appen er under udvikling"
  ],
- "version": "2026-12-09-21-07",
+ "version": "2026-12-10-21-10",
  "stilling4": [
   [
    "BC Royal 1",
