@@ -1,6 +1,6 @@
 {
  "_vejledning": "Ret kun de øverste felter: nyheder, traeningstider, hjemmeside, afbudsnummer og afbudstekst. Resten opdateres automatisk af programmet.",
- "nyheder": [],
+ "nyheder": ["Første træning i 2027 er onsdag d. 6/1"],
  "traeningstider": [
   [
    "Ungdom",
