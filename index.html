@@ -125,6 +125,32 @@ a.hb{text-decoration:none;text-align:center}
 .sk{animation:skfade .3s ease 1.05s forwards}
 @media (prefers-reduced-motion:reduce){.im{opacity:1;animation:none}.sk{display:none}}
 #ov .hero{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.cols>div:only-child{grid-column:1/-1}
+@media (min-width:700px) and (min-height:600px){
+.app{max-width:780px;padding:26px 30px 160px}
+h1{font-size:46px}.sub{font-size:16px}
+.row{padding:17px 24px;min-height:66px}.s{font-size:15px}.rk{font-size:17px}
+.v{font-size:25px}.dt b{font-size:26px}
+.pill{font-size:16px;padding:7px 14px}
+.hero{padding:28px}.hero .k{font-size:13px}.hero .b{font-size:36px}.hero .d{font-size:18px}
+.hb{padding:15px;font-size:17px}
+.tr span:last-child{font-size:28px}.tr span:first-child{font-size:13px}
+.gt,.gh span{font-size:13px}.gh button{font-size:16px}
+.webbtn{font-size:16px;padding:12px 20px}
+#overblik .row{padding:15px 24px}#overblik .s{display:block}#overblik .v{font-size:24px}
+#overblik .hero{padding:28px;margin-bottom:22px}#overblik .hero .b{font-size:36px}#overblik .hero .d{font-size:18px}
+#overblik .hb{padding:15px;font-size:17px;margin-top:18px}
+#overblik .grp{margin-bottom:22px}
+nav .in{max-width:600px}nav button{font-size:12px;padding:10px 0 8px}nav svg{width:28px;height:28px}.gl{font-size:10px}
+#eg{width:min(60vw,640px)}
+#kampe,#snit,#stilling{max-width:720px;margin-left:auto;margin-right:auto}
+}
+@media (min-width:1000px) and (min-height:600px){
+.app{max-width:1120px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 30px;align-items:start}
+#kampe,#snit,#stilling{max-width:760px}
+nav .in{max-width:640px}
+}
 </style>
 </head>
 <body data-t="ov" class="intro">
@@ -173,11 +199,11 @@ h+='<div class="hero'+(d<=0?' today':'')+'"><div class="k">'+T().l+' · Næste k
 else h+='<div class="grp"><div class="row"><div class="g">Ingen kommende kampe for '+FOCUS+'</div></div><button class="more" data-go="kampe">Se hele kampprogrammet</button></div>';
 h+='<div class="gh"><span>'+(T().all?'Stilling':'Top 3 stilling')+'</span>'+(T().all?'':'<button data-go="stilling">Se hele stillingen</button>')+'</div><div class="grp">'+(ST().length?(T().all?ST().map(stilRow).join(""):stilRows()):'<div class="row"><div class="g s">Ingen stilling endnu</div></div>')+'</div>';
 if(T().snit){var top=D.snit.slice().sort(function(a,b){return b[1]-a[1]}).slice(0,5),rk=ranked(top);
-h+='<div class="gh"><span>Top 5 snit</span><button data-go="snit">Se hele snitlisten</button></div><div class="grp">'+top.map(function(r,i){return snitRow(r,rk[i])}).join("")+'</div>'}
-var el=document.getElementById("overblik");el.innerHTML=h;el.onclick=function(e){var b=e.target.closest("[data-go]");if(b)goTab(b.dataset.go)}}
+h+='<!--c--><div class="gh"><span>Top 5 snit</span><button data-go="snit">Se hele snitlisten</button></div><div class="grp">'+top.map(function(r,i){return snitRow(r,rk[i])}).join("")+'</div>'}
+var el=document.getElementById("overblik");el.innerHTML='<div class="cols"><div>'+h.split('<!--c-->').join('</div><div>')+'</div></div>';el.onclick=function(e){var b=e.target.closest("[data-go]");if(b)goTab(b.dataset.go)}}
 function afbudHref(){return"sms:"+String(D.afbudsnummer||"").replace(/[^+\d]/g,"")+"?&body="+encodeURIComponent(D.afbudstekst||"Jeg kommer ikke til træning, vh. ")}
 function renderOv(){var nw=(D.nyheder||[]).filter(Boolean);
-var el=document.getElementById("ov");el.innerHTML='<div class="hero"><div class="k">Træningsinfo</div>'+(D.traeningstider||[]).map(function(x){return'<div class="tr"><span>'+esc(x[0])+'</span><span>'+esc(x[1])+'</span></div>'}).join("")+'<a class="hb" href="'+afbudHref()+'">Meld afbud</a></div><div class="gt">Nyheder</div><div class="grp">'+(nw.length?nw.map(function(n){return'<div class="row"><div class="g" style="white-space:normal">'+esc(n)+'</div></div>'}).join(""):'<div class="row"><div class="g s">Ingen nyheder lige nu</div></div>')+'</div><div class="grp logo"><img src="'+LOGO+'" alt="BBKL-logo"></div>'}
+var el=document.getElementById("ov");el.innerHTML='<div class="cols"><div><div class="hero"><div class="k">Træningsinfo</div>'+(D.traeningstider||[]).map(function(x){return'<div class="tr"><span>'+esc(x[0])+'</span><span>'+esc(x[1])+'</span></div>'}).join("")+'<a class="hb" href="'+afbudHref()+'">Meld afbud</a></div><div class="gt">Nyheder</div><div class="grp">'+(nw.length?nw.map(function(n){return'<div class="row"><div class="g" style="white-space:normal">'+esc(n)+'</div></div>'}).join(""):'<div class="row"><div class="g s">Ingen nyheder lige nu</div></div>')+'</div></div><div><div class="grp logo"><img src="'+LOGO+'" alt="BBKL-logo"></div></div></div>'}
 function renderKampe(){var nx=nextMatch(),l=KL();document.getElementById("kampe").innerHTML=(l.length?'<div class="grp">'+l.map(function(k){return matchRow(k,nx)}).join("")+'</div>':empty("Ingen kampe endnu"))+'<p class="mut">Sort markering = sejr for '+FOCUS+', rød = nederlag. Næste kamp er fremhævet.</p>'}
 function renderStilling(){document.getElementById("stilling").innerHTML=ST().length?'<div class="grp">'+ST().map(stilRow).join("")+'</div>':empty("Ingen stilling endnu")}
 var sk="snit",q="";
